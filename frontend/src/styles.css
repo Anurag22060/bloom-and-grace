@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #faf6ee;
+  --color-forest: #1f3d2f;
+  --color-rose: #e3b7b5;
+  --color-berry: #9c4a5a;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-rose);
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-berry);
+}
+
+@utility button-primary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.75rem;
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background: var(--color-berry);
+  }
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+@utility text-link {
+  color: var(--color-berry);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

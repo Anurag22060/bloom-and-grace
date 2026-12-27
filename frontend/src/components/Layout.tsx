@@ -1,0 +1,66 @@
+import { motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { Link, useLocation, useOutlet } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
+import { WakeNotice } from './WakeNotice'
+
+export function Layout() {
+  const { user, ready } = useAuth()
+  const { pathname } = useLocation()
+  const outlet = useOutlet()
+  const main = useRef<HTMLElement>(null)
+  const previousPath = useRef(pathname)
+
+  // Move focus and scroll to the new page, so keyboard and screen reader users follow along.
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    main.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="bg-forest text-ivory sr-only px-4 py-3 focus:not-sr-only focus:absolute focus:z-20">
+        Skip to content
+      </a>
+      <header className="border-forest/20 border-b">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-3 sm:px-8">
+          <Link to="/" className="font-display py-2 text-2xl">
+            Bloom <span className="text-berry italic">&amp;</span> Grace
+          </Link>
+          <nav aria-label="Account" className="flex min-h-11 items-center gap-6 text-sm font-semibold">
+            {ready &&
+              (user ? (
+                <Link to="/account" className="hover:text-berry py-3">
+                  My account
+                </Link>
+              ) : (
+                <>
+                  <Link to="/sign-in" className="hover:text-berry py-3">
+                    Sign in
+                  </Link>
+                  <Link to="/register" className="hover:text-berry py-3">
+                    Create account
+                  </Link>
+                </>
+              ))}
+          </nav>
+        </div>
+      </header>
+
+      <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+        <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+          {outlet}
+        </motion.div>
+      </main>
+
+      <footer className="border-forest/20 border-t">
+        <p className="mx-auto max-w-6xl px-5 py-8 text-sm sm:px-8">
+          Bloom &amp; Grace is a portfolio demonstration. No flowers are sold or delivered.
+        </p>
+      </footer>
+      <WakeNotice />
+    </div>
+  )
+}

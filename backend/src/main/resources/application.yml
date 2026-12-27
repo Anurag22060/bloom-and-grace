@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: bloom-and-grace
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  auth:
+    jwt-secret: ${JWT_SECRET:}
+    # Only for local runs and tests: a random key is created at startup when none is set.
+    generate-secret-if-missing: false
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    cookie-secure: true
+  admin:
+    email: ${APP_ADMIN_EMAIL:}
+    password: ${APP_ADMIN_PASSWORD:}
+  rate-limit:
+    window: 15m
+    login-per-ip: 30
+    login-per-account: 5
+    register-per-ip: 10
+    refresh-per-ip: 120
+    # Number of reverse proxies in front of the app. 0 ignores X-Forwarded-For.
+    trusted-proxy-count: ${TRUSTED_PROXY_COUNT:0}
