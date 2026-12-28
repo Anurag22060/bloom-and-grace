@@ -50,6 +50,11 @@ export function Layout() {
                   <Link to="/account" className="hover:text-berry py-3">
                     My account
                   </Link>
+                  {user.role === 'ADMIN' && (
+                    <Link to="/admin" className="hover:text-berry py-3">
+                      Admin
+                    </Link>
+                  )}
                 </>
               ) : (
                 <>

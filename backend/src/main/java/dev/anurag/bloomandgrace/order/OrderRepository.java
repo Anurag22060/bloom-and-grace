@@ -4,6 +4,8 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -17,6 +19,10 @@ interface OrderRepository extends JpaRepository<CustomerOrder, Long> {
     List<CustomerOrder> findTop50ByUserIdOrderByIdDesc(long userId);
 
     long countByUserIdAndStatus(long userId, OrderStatus status);
+
+    Optional<CustomerOrder> findByNumber(String number);
+
+    Page<CustomerOrder> findByStatus(OrderStatus status, Pageable pageable);
 
     @Query("select o.id from CustomerOrder o where o.status = 'PENDING_PAYMENT' and o.expiresAt <= :now")
     List<Long> dueForExpiry(Instant now);

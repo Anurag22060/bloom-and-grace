@@ -22,6 +22,8 @@ class StemOption {
     @Column(name = "price_paise")
     long pricePaise;
 
+    /* Changed only by the update queries. */
+    @Column(updatable = false)
     int stock;
 
     String key() {

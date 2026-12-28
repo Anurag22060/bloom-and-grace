@@ -33,6 +33,8 @@ class Product {
     @Column(name = "price_paise")
     private long pricePaise;
 
+    /* Saving a product must not undo stock taken by orders meanwhile. */
+    @Column(updatable = false)
     private int stock;
     private boolean featured;
     private boolean active;
@@ -56,6 +58,40 @@ class Product {
     private Instant createdAt;
 
     protected Product() {
+    }
+
+    static Product create(String slug, int stock, Instant now) {
+        Product product = new Product();
+        product.slug = slug;
+        product.stock = stock;
+        product.createdAt = now;
+        return product;
+    }
+
+    /** Everything an administrator may change. */
+    void edit(Category category, String name, String summary, String description, String colour, long pricePaise,
+            boolean featured, boolean active) {
+        this.category = category;
+        this.name = name;
+        this.summary = summary;
+        this.description = description;
+        this.colour = colour;
+        this.pricePaise = pricePaise;
+        this.featured = featured;
+        this.active = active;
+    }
+
+    /** Takes over another product's photograph together with its credit. */
+    void usePhotoOf(Product other) {
+        this.imagePath = other.imagePath;
+        this.photoAuthor = other.photoAuthor;
+        this.photoLicence = other.photoLicence;
+        this.photoLicenceUrl = other.photoLicenceUrl;
+        this.photoSourceUrl = other.photoSourceUrl;
+    }
+
+    boolean isActive() {
+        return active;
     }
 
     Long getId() {

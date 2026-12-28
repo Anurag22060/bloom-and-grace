@@ -29,6 +29,20 @@ interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificati
     @EntityGraph(attributePaths = "category")
     List<Product> findByIdInAndActiveTrue(Collection<Long> ids);
 
+    @EntityGraph(attributePaths = "category")
+    List<Product> findAllByOrderByNameAscIdAsc();
+
+    @EntityGraph(attributePaths = "category")
+    Optional<Product> findBySlug(String slug);
+
+    boolean existsBySlug(String slug);
+
+    boolean existsByCategory(Category category);
+
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("update Product p set p.stock = p.stock + :change where p.slug = :slug and p.stock + :change >= 0 and p.stock + :change <= :max")
+    int adjustStock(String slug, int change, int max);
+
     @Query("select p.id from Product p where p.id in :ids and p.active = true")
     Set<Long> activeIds(Collection<Long> ids);
 

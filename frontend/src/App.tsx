@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion'
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import { RequireSignIn } from './auth/RequireSignIn'
@@ -18,6 +19,9 @@ import { Shop } from './pages/Shop'
 import { Studio } from './pages/Studio'
 import { WishlistPage } from './pages/Wishlist'
 import { WishlistProvider } from './wishlist/WishlistContext'
+
+// Most visitors never need these pages, so they are fetched only when opened.
+const AdminArea = lazy(() => import('./admin/AdminArea'))
 
 export function App() {
   return (
@@ -40,6 +44,7 @@ export function App() {
                 <Route path="sign-in" element={<><title>Sign in · Bloom &amp; Grace</title><AuthPage key="sign-in" mode="sign-in" /></>} />
                 <Route path="register" element={<><title>Create account · Bloom &amp; Grace</title><AuthPage key="register" mode="register" /></>} />
                 <Route path="account" element={<><title>My account · Bloom &amp; Grace</title><Account /></>} />
+                <Route path="admin/*" element={<Suspense fallback={<p role="status" className="py-20">Loading…</p>}><AdminArea /></Suspense>} />
                 <Route path="*" element={<><title>Page not found · Bloom &amp; Grace</title><NotFound /></>} />
               </Route>
             </Routes>

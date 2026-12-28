@@ -22,6 +22,22 @@ class Category {
     protected Category() {
     }
 
+    static Category create(String slug) {
+        Category category = new Category();
+        category.slug = slug;
+        return category;
+    }
+
+    void edit(String name, String description, int position) {
+        this.name = name;
+        this.description = description;
+        this.position = position;
+    }
+
+    int getPosition() {
+        return position;
+    }
+
     String getSlug() {
         return slug;
     }

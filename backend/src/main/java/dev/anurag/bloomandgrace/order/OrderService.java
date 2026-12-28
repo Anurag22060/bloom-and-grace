@@ -205,7 +205,7 @@ public class OrderService {
     }
 
     /** Returns stock in the same sequence in which it was taken. */
-    private void returnStock(CustomerOrder order) {
+    void returnStock(CustomerOrder order) {
         order.items.stream()
                 .filter(item -> item.productId() != null)
                 .sorted(Comparator.comparingLong(OrderItem::productId))

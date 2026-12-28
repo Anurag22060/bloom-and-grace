@@ -9,7 +9,7 @@ export const SORTS = {
   name: 'Name',
 } as const
 
-export const COLOURS = ['red', 'pink', 'white', 'yellow', 'orange']
+export const COLOURS = ['red', 'pink', 'white', 'yellow', 'orange', 'purple']
 
 export const PRICE_LIMITS = [800, 1000, 1500]
 
