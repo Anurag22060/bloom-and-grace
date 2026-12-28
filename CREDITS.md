@@ -12,16 +12,10 @@ code, so no third-party 3D models are used.
 
 ## Photographs
 
-All from Wikimedia Commons. Each was cropped, resized and converted to WebP.
+The six rose pictures were made for this project. The rest are from Wikimedia Commons. Each was cropped, resized and converted to WebP.
 
 | Used for | Author | Licence | Source |
 |---|---|---|---|
-| Velvet Red Roses | T.Kiya from Japan | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [original](https://commons.wikimedia.org/wiki/File:Rose,_Le_Rouge_et_le_noir,_%E3%83%90%E3%83%A9,_%E3%83%AB_%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5_%E3%82%A8_%E3%83%AB_%E3%83%8E%E3%83%AF%E3%83%BC%E3%83%AB,_(13190408013).jpg) |
-| Scarlet Garden Roses | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [original](https://commons.wikimedia.org/wiki/File:Rosa_%27Rouge_Meilove%27,_Bad_W%C3%B6rishofen,_Alemania,_2019-06-20,_DD_02.jpg) |
-| Lilac Pink Cabbage Roses | Petro Stelte | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [original](https://commons.wikimedia.org/wiki/File:Pink-Rose-Sitia-Crete-Greece.jpg) |
-| Coral Blush Roses | Petro Stelte | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [original](https://commons.wikimedia.org/wiki/File:Pink-Rose-Sitia-Crete-2.jpg) |
-| Ivory Roses | Joe Desousa | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [original](https://commons.wikimedia.org/wiki/File:White_Rose_(134288181).jpeg) |
-| Butter Yellow Roses | Demetris Tzionis | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [original](https://commons.wikimedia.org/wiki/File:Yellow_Rose_(154949067).jpeg) |
 | Two Tone Pink Tulips | Kor!An (Корзун Андрей) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [original](https://commons.wikimedia.org/wiki/File:Tulipa_(Single_Early_Group,_white-pink)_02.jpg) |
 | Mauve Double Tulips | Alfvanbeem | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [original](https://commons.wikimedia.org/wiki/File:Tulipa_Jumbo_Pink_pic2.jpg) |
 | Flame Orange Tulips | Photo (c)2007 Derek Ramsey (Ram-Man) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) | [original](https://commons.wikimedia.org/wiki/File:Unidentified_Tulip_Tulipa_Red_Flower_1536px.jpg) |

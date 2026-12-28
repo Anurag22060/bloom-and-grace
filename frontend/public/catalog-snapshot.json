@@ -32,12 +32,7 @@
     "inStock" : true,
     "featured" : true,
     "image" : "/photos/ivory-roses",
-    "photo" : {
-      "author" : "Joe Desousa",
-      "licence" : "CC BY 3.0",
-      "licenceUrl" : "https://creativecommons.org/licenses/by/3.0",
-      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:White_Rose_(134288181).jpeg"
-    }
+    "photo" : null
   }, {
     "slug" : "lilac-pink-cabbage-roses",
     "name" : "Lilac Pink Cabbage Roses",
@@ -50,12 +45,7 @@
     "inStock" : true,
     "featured" : true,
     "image" : "/photos/lilac-pink-cabbage-roses",
-    "photo" : {
-      "author" : "Petro Stelte",
-      "licence" : "CC BY-SA 4.0",
-      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Pink-Rose-Sitia-Crete-Greece.jpg"
-    }
+    "photo" : null
   }, {
     "slug" : "raspberry-peonies",
     "name" : "Raspberry Peonies",
@@ -104,12 +94,7 @@
     "inStock" : true,
     "featured" : true,
     "image" : "/photos/velvet-red-roses",
-    "photo" : {
-      "author" : "T.Kiya from Japan",
-      "licence" : "CC BY-SA 2.0",
-      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/2.0",
-      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Rose,_Le_Rouge_et_le_noir,_%E3%83%90%E3%83%A9,_%E3%83%AB_%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5_%E3%82%A8_%E3%83%AB_%E3%83%8E%E3%83%AF%E3%83%BC%E3%83%AB,_(13190408013).jpg"
-    }
+    "photo" : null
   }, {
     "slug" : "wrapped-sunflowers",
     "name" : "Wrapped Sunflowers",
@@ -140,12 +125,7 @@
     "inStock" : true,
     "featured" : false,
     "image" : "/photos/butter-yellow-roses",
-    "photo" : {
-      "author" : "Demetris Tzionis",
-      "licence" : "CC BY 3.0",
-      "licenceUrl" : "https://creativecommons.org/licenses/by/3.0",
-      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Yellow_Rose_(154949067).jpeg"
-    }
+    "photo" : null
   }, {
     "slug" : "candy-stripe-tulips",
     "name" : "Candy Stripe Tulips",
@@ -176,12 +156,7 @@
     "inStock" : true,
     "featured" : false,
     "image" : "/photos/coral-blush-roses",
-    "photo" : {
-      "author" : "Petro Stelte",
-      "licence" : "CC BY-SA 4.0",
-      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Pink-Rose-Sitia-Crete-2.jpg"
-    }
+    "photo" : null
   }, {
     "slug" : "flame-orange-tulips",
     "name" : "Flame Orange Tulips",
@@ -284,12 +259,7 @@
     "inStock" : true,
     "featured" : false,
     "image" : "/photos/scarlet-garden-roses",
-    "photo" : {
-      "author" : "Diego Delso",
-      "licence" : "CC BY-SA 4.0",
-      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Rosa_%27Rouge_Meilove%27,_Bad_W%C3%B6rishofen,_Alemania,_2019-06-20,_DD_02.jpg"
-    }
+    "photo" : null
   }, {
     "slug" : "shell-pink-peonies",
     "name" : "Shell Pink Peonies",

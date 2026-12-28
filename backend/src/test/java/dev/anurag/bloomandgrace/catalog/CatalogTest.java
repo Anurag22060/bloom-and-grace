@@ -31,8 +31,10 @@ class CatalogTest {
         mvc.perform(get("/api/v1/products/ivory-roses"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.pricePaise").value(89900))
-                .andExpect(jsonPath("$.photo.licence").exists())
+                .andExpect(jsonPath("$.photo").doesNotExist())
                 .andExpect(jsonPath("$.stock").doesNotExist());
+        // A borrowed photograph keeps its credit.
+        mvc.perform(get("/api/v1/products/white-moth-orchid")).andExpect(jsonPath("$.photo.licence").exists());
         mvc.perform(get("/api/v1/products/no-such-flower")).andExpect(status().isNotFound());
     }
 
