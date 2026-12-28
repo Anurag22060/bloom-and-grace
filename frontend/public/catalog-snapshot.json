@@ -1,0 +1,348 @@
+{
+  "categories" : [ {
+    "slug" : "roses",
+    "name" : "Roses",
+    "description" : "Classic stems, from deep velvet red to quiet ivory."
+  }, {
+    "slug" : "tulips",
+    "name" : "Tulips",
+    "description" : "Clean lines and bright, simple colour."
+  }, {
+    "slug" : "sunflowers-gerberas",
+    "name" : "Sunflowers & Gerberas",
+    "description" : "Open faces and warm shades for cheerful tables."
+  }, {
+    "slug" : "peonies",
+    "name" : "Peonies",
+    "description" : "Full, layered blooms with plenty of ruffle."
+  }, {
+    "slug" : "orchids",
+    "name" : "Orchids",
+    "description" : "Poised arching sprays that suit a calm room."
+  } ],
+  "products" : [ {
+    "slug" : "ivory-roses",
+    "name" : "Ivory Roses",
+    "summary" : "Six ivory white roses.",
+    "description" : "Six stems of creamy white roses with tight spiralled centres.",
+    "category" : "roses",
+    "categoryName" : "Roses",
+    "colour" : "white",
+    "pricePaise" : 89900,
+    "inStock" : true,
+    "featured" : true,
+    "image" : "/photos/ivory-roses",
+    "photo" : {
+      "author" : "Joe Desousa",
+      "licence" : "CC BY 3.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:White_Rose_(134288181).jpeg"
+    }
+  }, {
+    "slug" : "lilac-pink-cabbage-roses",
+    "name" : "Lilac Pink Cabbage Roses",
+    "summary" : "Six densely petalled pink roses.",
+    "description" : "Six stems of rounded, many-petalled roses in a cool lilac pink.",
+    "category" : "roses",
+    "categoryName" : "Roses",
+    "colour" : "pink",
+    "pricePaise" : 109900,
+    "inStock" : true,
+    "featured" : true,
+    "image" : "/photos/lilac-pink-cabbage-roses",
+    "photo" : {
+      "author" : "Petro Stelte",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Pink-Rose-Sitia-Crete-Greece.jpg"
+    }
+  }, {
+    "slug" : "raspberry-peonies",
+    "name" : "Raspberry Peonies",
+    "summary" : "Five raspberry pink peonies.",
+    "description" : "Five stems of full raspberry pink peonies.",
+    "category" : "peonies",
+    "categoryName" : "Peonies",
+    "colour" : "pink",
+    "pricePaise" : 149900,
+    "inStock" : true,
+    "featured" : true,
+    "image" : "/photos/raspberry-peonies",
+    "photo" : {
+      "author" : "Kor!An (Андрей Корзун)",
+      "licence" : "CC BY-SA 3.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Paeonia_%27Eleanor%27_11.JPG"
+    }
+  }, {
+    "slug" : "two-tone-pink-tulips",
+    "name" : "Two Tone Pink Tulips",
+    "summary" : "Ten pink tulips fading to cream.",
+    "description" : "Ten stems of pink tulips that soften to cream at the base.",
+    "category" : "tulips",
+    "categoryName" : "Tulips",
+    "colour" : "pink",
+    "pricePaise" : 119900,
+    "inStock" : true,
+    "featured" : true,
+    "image" : "/photos/two-tone-pink-tulips",
+    "photo" : {
+      "author" : "Kor!An (Корзун Андрей)",
+      "licence" : "CC BY-SA 3.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Tulipa_(Single_Early_Group,_white-pink)_02.jpg"
+    }
+  }, {
+    "slug" : "velvet-red-roses",
+    "name" : "Velvet Red Roses",
+    "summary" : "Six deep red roses.",
+    "description" : "Six stems of dark red roses with full, velvety heads. A traditional choice that needs little around it.",
+    "category" : "roses",
+    "categoryName" : "Roses",
+    "colour" : "red",
+    "pricePaise" : 89900,
+    "inStock" : true,
+    "featured" : true,
+    "image" : "/photos/velvet-red-roses",
+    "photo" : {
+      "author" : "T.Kiya from Japan",
+      "licence" : "CC BY-SA 2.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Rose,_Le_Rouge_et_le_noir,_%E3%83%90%E3%83%A9,_%E3%83%AB_%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5_%E3%82%A8_%E3%83%AB_%E3%83%8E%E3%83%AF%E3%83%BC%E3%83%AB,_(13190408013).jpg"
+    }
+  }, {
+    "slug" : "wrapped-sunflowers",
+    "name" : "Wrapped Sunflowers",
+    "summary" : "A wrapped bunch of sunflowers.",
+    "description" : "A wrapped bunch of large sunflowers with dark centres and bright outer petals.",
+    "category" : "sunflowers-gerberas",
+    "categoryName" : "Sunflowers & Gerberas",
+    "colour" : "yellow",
+    "pricePaise" : 99900,
+    "inStock" : true,
+    "featured" : true,
+    "image" : "/photos/wrapped-sunflowers",
+    "photo" : {
+      "author" : "Gkm563",
+      "licence" : "CC0",
+      "licenceUrl" : "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Yellow_sunflower_(Helianthus_annuus)_bouquet_01.jpg"
+    }
+  }, {
+    "slug" : "butter-yellow-roses",
+    "name" : "Butter Yellow Roses",
+    "summary" : "Six warm yellow roses.",
+    "description" : "Six stems of yellow roses that deepen to gold at the heart.",
+    "category" : "roses",
+    "categoryName" : "Roses",
+    "colour" : "yellow",
+    "pricePaise" : 79900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/butter-yellow-roses",
+    "photo" : {
+      "author" : "Demetris Tzionis",
+      "licence" : "CC BY 3.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Yellow_Rose_(154949067).jpeg"
+    }
+  }, {
+    "slug" : "candy-stripe-tulips",
+    "name" : "Candy Stripe Tulips",
+    "summary" : "Ten red and white striped tulips.",
+    "description" : "Ten stems of double tulips feathered in red and white.",
+    "category" : "tulips",
+    "categoryName" : "Tulips",
+    "colour" : "red",
+    "pricePaise" : 124900,
+    "inStock" : false,
+    "featured" : false,
+    "image" : "/photos/candy-stripe-tulips",
+    "photo" : {
+      "author" : "Acabashi",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Red_and_white_tulip_at_Myddelton_House,_Enfield,_London.jpg"
+    }
+  }, {
+    "slug" : "coral-blush-roses",
+    "name" : "Coral Blush Roses",
+    "summary" : "Six soft coral roses.",
+    "description" : "Six stems of coral pink roses with broad, open petals.",
+    "category" : "roses",
+    "categoryName" : "Roses",
+    "colour" : "pink",
+    "pricePaise" : 84900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/coral-blush-roses",
+    "photo" : {
+      "author" : "Petro Stelte",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Pink-Rose-Sitia-Crete-2.jpg"
+    }
+  }, {
+    "slug" : "flame-orange-tulips",
+    "name" : "Flame Orange Tulips",
+    "summary" : "Ten orange tulips.",
+    "description" : "Ten stems of vivid orange tulips streaked with gold.",
+    "category" : "tulips",
+    "categoryName" : "Tulips",
+    "colour" : "orange",
+    "pricePaise" : 114900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/flame-orange-tulips",
+    "photo" : {
+      "author" : "Photo (c)2007 Derek Ramsey (Ram-Man)",
+      "licence" : "CC BY-SA 2.5",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/2.5",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Unidentified_Tulip_Tulipa_Red_Flower_1536px.jpg"
+    }
+  }, {
+    "slug" : "magenta-gerberas",
+    "name" : "Magenta Gerberas",
+    "summary" : "Eight magenta gerberas.",
+    "description" : "Eight stems of magenta gerberas for a bold single-colour bunch.",
+    "category" : "sunflowers-gerberas",
+    "categoryName" : "Sunflowers & Gerberas",
+    "colour" : "pink",
+    "pricePaise" : 69900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/magenta-gerberas",
+    "photo" : {
+      "author" : "Делфина",
+      "licence" : "CC0",
+      "licenceUrl" : "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Gerbera_Daisy_flower_from_North_Macedonia.jpg"
+    }
+  }, {
+    "slug" : "mauve-double-tulips",
+    "name" : "Mauve Double Tulips",
+    "summary" : "Ten mauve double tulips.",
+    "description" : "Ten stems of double tulips in a dusky mauve pink, fuller than the classic shape.",
+    "category" : "tulips",
+    "categoryName" : "Tulips",
+    "colour" : "pink",
+    "pricePaise" : 129900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/mauve-double-tulips",
+    "photo" : {
+      "author" : "Alfvanbeem",
+      "licence" : "CC0",
+      "licenceUrl" : "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Tulipa_Jumbo_Pink_pic2.jpg"
+    }
+  }, {
+    "slug" : "mixed-gerberas",
+    "name" : "Mixed Gerberas",
+    "summary" : "Eight gerberas in yellow, pink and cream.",
+    "description" : "Eight stems of gerberas in yellow, pink and cream with dark, rounded centres.",
+    "category" : "sunflowers-gerberas",
+    "categoryName" : "Sunflowers & Gerberas",
+    "colour" : "yellow",
+    "pricePaise" : 64900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/mixed-gerberas",
+    "photo" : {
+      "author" : "Dmitry Makeev",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Gerbera_Flowers.jpg"
+    }
+  }, {
+    "slug" : "rose-moth-orchid",
+    "name" : "Rose Moth Orchid",
+    "summary" : "A rose pink Phalaenopsis.",
+    "description" : "A moth orchid in rose pink with a speckled throat.",
+    "category" : "orchids",
+    "categoryName" : "Orchids",
+    "colour" : "pink",
+    "pricePaise" : 144900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/rose-moth-orchid",
+    "photo" : {
+      "author" : "André Karwath aka Aka",
+      "licence" : "CC BY-SA 2.5",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/2.5",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Phalaenopsis_(aka).jpg"
+    }
+  }, {
+    "slug" : "scarlet-garden-roses",
+    "name" : "Scarlet Garden Roses",
+    "summary" : "Six cupped scarlet roses.",
+    "description" : "Six stems of bright, cupped garden roses in scarlet with warmer tones at the centre.",
+    "category" : "roses",
+    "categoryName" : "Roses",
+    "colour" : "red",
+    "pricePaise" : 94900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/scarlet-garden-roses",
+    "photo" : {
+      "author" : "Diego Delso",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Rosa_%27Rouge_Meilove%27,_Bad_W%C3%B6rishofen,_Alemania,_2019-06-20,_DD_02.jpg"
+    }
+  }, {
+    "slug" : "shell-pink-peonies",
+    "name" : "Shell Pink Peonies",
+    "summary" : "Five pale pink peonies.",
+    "description" : "Five stems of pale pink peonies with ruffled petals and yellow centres.",
+    "category" : "peonies",
+    "categoryName" : "Peonies",
+    "colour" : "pink",
+    "pricePaise" : 159900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/shell-pink-peonies",
+    "photo" : {
+      "author" : "Simon Koopmann",
+      "licence" : "CC BY-SA 2.0 de",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Paeonia_Detail_SK.jpg"
+    }
+  }, {
+    "slug" : "tangerine-gerberas",
+    "name" : "Tangerine Gerberas",
+    "summary" : "Eight orange gerberas.",
+    "description" : "Eight stems of gerberas in a clear tangerine orange.",
+    "category" : "sunflowers-gerberas",
+    "categoryName" : "Sunflowers & Gerberas",
+    "colour" : "orange",
+    "pricePaise" : 64900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/tangerine-gerberas",
+    "photo" : {
+      "author" : "Mister rf",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:01_Gerbera_orange.jpg"
+    }
+  }, {
+    "slug" : "white-moth-orchid",
+    "name" : "White Moth Orchid",
+    "summary" : "A white Phalaenopsis spray.",
+    "description" : "An arching spray of white moth orchid blooms with yellow throats.",
+    "category" : "orchids",
+    "categoryName" : "Orchids",
+    "colour" : "white",
+    "pricePaise" : 139900,
+    "inStock" : true,
+    "featured" : false,
+    "image" : "/photos/white-moth-orchid",
+    "photo" : {
+      "author" : "Alvesgaspar",
+      "licence" : "CC BY-SA 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Phalaenopsis_July_2020-2.jpg"
+    }
+  } ]
+}

@@ -43,8 +43,8 @@ function track(delta: number) {
 async function send<T>(path: string, method: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  // The auth endpoints work from the cookie and reject an expired bearer token.
-  if (accessToken && !path.startsWith('/auth/')) headers.Authorization = `Bearer ${accessToken}`
+  // Auth endpoints work from the cookie and the catalog is public. Both reject an expired token.
+  if (accessToken && !/^\/(auth|products|categories)/.test(path)) headers.Authorization = `Bearer ${accessToken}`
 
   track(1)
   try {

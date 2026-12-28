@@ -29,7 +29,10 @@ export function Layout() {
           <Link to="/" className="font-display py-2 text-2xl">
             Bloom <span className="text-berry italic">&amp;</span> Grace
           </Link>
-          <nav aria-label="Account" className="flex min-h-11 items-center gap-6 text-sm font-semibold">
+          <nav aria-label="Main" className="flex min-h-11 items-center gap-6 text-sm font-semibold">
+            <Link to="/shop" className="hover:text-berry py-3">
+              Shop
+            </Link>
             {ready &&
               (user ? (
                 <Link to="/account" className="hover:text-berry py-3">
@@ -56,9 +59,12 @@ export function Layout() {
       </main>
 
       <footer className="border-forest/20 border-t">
-        <p className="mx-auto max-w-6xl px-5 py-8 text-sm sm:px-8">
-          Bloom &amp; Grace is a portfolio demonstration. No flowers are sold or delivered.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-5 py-8 text-sm sm:px-8">
+          <p>Bloom &amp; Grace is a portfolio demonstration. No flowers are sold or delivered.</p>
+          <Link to="/credits" className="underline">
+            Photo credits
+          </Link>
+        </div>
       </footer>
       <WakeNotice />
     </div>

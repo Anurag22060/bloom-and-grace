@@ -5,7 +5,17 @@ Build a bouquet that feels like you.
 An online flower shop built as a portfolio project: Java 21 and Spring Boot on the
 server, React and TypeScript in the browser. No flowers are sold or delivered.
 
-In progress. Sign-up and sign-in work; the catalog is next.
+In progress. Accounts and catalog browsing work; the cart and wishlist are next.
+
+While the free server is waking up, the site shows a saved copy of the catalog from
+`frontend/public/catalog-snapshot.json`. A test fails if it no longer matches the seed
+data. To rewrite it:
+
+```sh
+cd backend && ./mvnw verify -Dsnapshot.write=true
+```
+
+Photo sources and licences are listed in [CREDITS.md](CREDITS.md).
 
 ## Run locally
 
