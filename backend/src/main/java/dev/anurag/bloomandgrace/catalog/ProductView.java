@@ -1,7 +1,7 @@
 package dev.anurag.bloomandgrace.catalog;
 
 /** A product as shoppers see it. Stock levels stay private; only availability is shared. */
-record ProductView(String slug, String name, String summary, String description, String category,
+public record ProductView(String slug, String name, String summary, String description, String category,
         String categoryName, String colour, long pricePaise, boolean inStock, boolean featured, String image,
         PhotoCredit photo) {
 
@@ -14,6 +14,6 @@ record ProductView(String slug, String name, String summary, String description,
                 p.getStock() > 0, p.isFeatured(), p.getImagePath(), photo);
     }
 
-    record PhotoCredit(String author, String licence, String licenceUrl, String sourceUrl) {
+    public record PhotoCredit(String author, String licence, String licenceUrl, String sourceUrl) {
     }
 }

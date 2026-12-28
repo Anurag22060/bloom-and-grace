@@ -58,6 +58,10 @@ class Product {
     protected Product() {
     }
 
+    Long getId() {
+        return id;
+    }
+
     Category getCategory() {
         return category;
     }

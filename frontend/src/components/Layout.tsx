@@ -2,11 +2,13 @@ import { motion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { Link, useLocation, useOutlet } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { useCart } from '../cart/CartContext'
 import { WakeNotice } from './WakeNotice'
 
 export function Layout() {
   const { user, ready } = useAuth()
   const { pathname } = useLocation()
+  const { count } = useCart()
   const outlet = useOutlet()
   const main = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
@@ -33,11 +35,19 @@ export function Layout() {
             <Link to="/shop" className="hover:text-berry py-3">
               Shop
             </Link>
+            <Link to="/cart" className="hover:text-berry py-3">
+              Cart{count > 0 && <span className="bg-forest text-ivory ml-1.5 rounded-full px-2 py-0.5 text-xs">{count}<span className="sr-only"> items</span></span>}
+            </Link>
             {ready &&
               (user ? (
-                <Link to="/account" className="hover:text-berry py-3">
-                  My account
-                </Link>
+                <>
+                  <Link to="/wishlist" className="hover:text-berry py-3">
+                    Wishlist
+                  </Link>
+                  <Link to="/account" className="hover:text-berry py-3">
+                    My account
+                  </Link>
+                </>
               ) : (
                 <>
                   <Link to="/sign-in" className="hover:text-berry py-3">

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { capitalise, formatPrice } from '../catalog/format'
 import type { Product } from '../catalog/types'
 import { useCatalog } from '../catalog/useCatalog'
+import { BuyActions } from '../components/BuyActions'
 import { ProductImage } from '../components/ProductImage'
 import { SavedNotice } from '../components/SavedNotice'
 import { NotFound } from './NotFound'
@@ -58,7 +59,8 @@ export function ProductDetail() {
                 <dd>{product.inStock ? 'In stock' : 'Out of stock'}</dd>
               </div>
             </dl>
-            <p className="mt-6 text-sm">Ordering is not open yet.</p>
+            <BuyActions key={product.slug} product={product} />
+            <p className="mt-4 text-sm">Checkout is not open yet.</p>
           </div>
         </article>
       )}

@@ -1,5 +1,7 @@
 package dev.anurag.bloomandgrace.catalog;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -17,4 +19,10 @@ interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificati
 
     @EntityGraph(attributePaths = "category")
     Optional<Product> findBySlugAndActiveTrue(String slug);
+
+    @EntityGraph(attributePaths = "category")
+    List<Product> findBySlugInAndActiveTrue(Collection<String> slugs);
+
+    @EntityGraph(attributePaths = "category")
+    List<Product> findByIdInAndActiveTrue(Collection<Long> ids);
 }

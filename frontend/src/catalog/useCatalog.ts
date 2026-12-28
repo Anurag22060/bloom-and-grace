@@ -10,7 +10,7 @@ const MAX_RETRIES = 18
 
 let snapshot: Promise<Snapshot> | null = null
 
-function loadSnapshot() {
+export function loadSnapshot() {
   snapshot ??= fetch('/catalog-snapshot.json')
     .then((response) => {
       if (!response.ok) throw new Error('No saved catalog')
