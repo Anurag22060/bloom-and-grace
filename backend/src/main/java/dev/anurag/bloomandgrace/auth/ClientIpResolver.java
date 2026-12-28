@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,6 +17,8 @@ import jakarta.servlet.http.HttpServletRequest;
 @Component
 class ClientIpResolver {
 
+    private static final Logger log = LoggerFactory.getLogger(ClientIpResolver.class);
+
     private final int trustedProxyCount;
 
     ClientIpResolver(RateLimitProperties properties) {
@@ -22,6 +26,11 @@ class ClientIpResolver {
     }
 
     String resolve(HttpServletRequest request) {
+        // For setting the proxy count after a deployment. Counts only, no addresses.
+        if (log.isDebugEnabled()) {
+            String forwarded = String.join(",", Collections.list(request.getHeaders("X-Forwarded-For")));
+            log.debug("X-Forwarded-For entries: {}", forwarded.isBlank() ? 0 : forwarded.split(",").length);
+        }
         if (trustedProxyCount > 0) {
             List<String> hops = new ArrayList<>();
             for (String header : Collections.list(request.getHeaders("X-Forwarded-For"))) {

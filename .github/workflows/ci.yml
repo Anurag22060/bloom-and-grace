@@ -38,3 +38,32 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+
+  # Builds the deployment image and starts it against a real PostgreSQL.
+  image:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          # A throwaway database that only this job can reach.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t bloom-and-grace-api backend
+      - name: Start the image and wait until it is healthy
+        run: |
+          docker run -d --name api --network host \
+            -e DB_URL=jdbc:postgresql://localhost:5432/postgres \
+            -e DB_USERNAME=postgres \
+            -e JWT_SECRET="$(openssl rand -base64 48)" \
+            bloom-and-grace-api
+          for attempt in $(seq 60); do
+            curl -fsS http://localhost:8080/actuator/health && exit 0
+            sleep 2
+          done
+          docker logs api
+          exit 1

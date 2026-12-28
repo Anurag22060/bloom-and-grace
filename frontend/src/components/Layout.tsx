@@ -31,7 +31,7 @@ export function Layout() {
           <Link to="/" className="font-display py-2 text-2xl">
             Bloom <span className="text-berry italic">&amp;</span> Grace
           </Link>
-          <nav aria-label="Main" className="flex min-h-11 flex-wrap items-center gap-x-4 text-sm font-semibold sm:gap-x-6">
+          <nav aria-label="Main" className="flex min-h-11 w-full flex-wrap items-center gap-x-4 text-sm font-semibold sm:w-auto sm:gap-x-6">
             <Link to="/shop" className="hover:text-berry py-3">
               Shop
             </Link>
@@ -70,7 +70,7 @@ export function Layout() {
         </div>
       </header>
 
-      <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <main id="main" ref={main} tabIndex={-1} className="mx-auto min-h-dvh w-full max-w-6xl flex-1 px-5 sm:px-8">
         <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
           {outlet}
         </motion.div>
