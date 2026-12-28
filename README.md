@@ -5,8 +5,8 @@ Build a bouquet that feels like you.
 An online flower shop built as a portfolio project: Java 21 and Spring Boot on the
 server, React and TypeScript in the browser. No flowers are sold or delivered.
 
-In progress. Shopping works end to end: accounts, catalog, cart, wishlist, checkout, order tracking
-and a test payment. The bouquet studio and the admin pages are still to come.
+In progress. Shopping works end to end: accounts, catalog, a 3D bouquet studio, cart, wishlist,
+checkout, order tracking and a test payment. The admin pages are still to come.
 
 Payment is **test mode only**. No money moves and no card details are collected.
 

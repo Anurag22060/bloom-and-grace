@@ -7,7 +7,8 @@
 | Fraunces (headings) | https://fontsource.org/fonts/fraunces | SIL Open Font License 1.1 |
 | Manrope (body) | https://fontsource.org/fonts/manrope | SIL Open Font License 1.1 |
 
-The site icon was made for this project.
+The site icon and the 3D flowers were made for this project; the flowers are generated in
+code, so no third-party 3D models are used.
 
 ## Photographs
 

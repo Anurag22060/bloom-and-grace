@@ -9,7 +9,7 @@ const isItem = (value: unknown): value is CartItem => {
   return (
     typeof item?.slug === 'string' &&
     item.slug.length > 0 &&
-    item.slug.length <= 80 &&
+    item.slug.length <= 160 &&
     Number.isInteger(item.quantity) &&
     item.quantity >= 1 &&
     item.quantity <= MAX_QUANTITY

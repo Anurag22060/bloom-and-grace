@@ -39,6 +39,7 @@ class CatalogSnapshotTest {
         var snapshot = json.createObjectNode();
         snapshot.set("categories", json.readTree(body("/api/v1/categories")));
         snapshot.set("products", json.readTree(body("/api/v1/products?size=48")).get("items"));
+        snapshot.set("bouquet", json.readTree(body("/api/v1/bouquet/options")));
         String actual = json.writerWithDefaultPrettyPrinter().writeValueAsString(snapshot);
 
         if (Boolean.getBoolean("snapshot.write")) {

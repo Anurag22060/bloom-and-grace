@@ -21,7 +21,10 @@ class CartItem {
     private long userId;
 
     @Column(name = "product_id")
-    private long productId;
+    private Long productId;
+
+    @Column(name = "bouquet_code")
+    private String bouquetCode;
 
     private int quantity;
 
@@ -31,15 +34,20 @@ class CartItem {
     protected CartItem() {
     }
 
-    CartItem(long userId, long productId, int quantity, Instant createdAt) {
+    CartItem(long userId, Long productId, String bouquetCode, int quantity, Instant createdAt) {
         this.userId = userId;
         this.productId = productId;
+        this.bouquetCode = bouquetCode;
         this.quantity = quantity;
         this.createdAt = createdAt;
     }
 
-    long getProductId() {
+    Long getProductId() {
         return productId;
+    }
+
+    String getBouquetCode() {
+        return bouquetCode;
     }
 
     int getQuantity() {

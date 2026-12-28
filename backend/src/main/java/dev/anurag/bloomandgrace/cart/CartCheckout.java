@@ -19,7 +19,7 @@ public class CartCheckout {
 
     public List<Line> lines(long userId) {
         return items.findByUserIdOrderById(userId).stream()
-                .map(item -> new Line(item.getProductId(), item.getQuantity()))
+                .map(item -> new Line(item.getProductId(), item.getBouquetCode(), item.getQuantity()))
                 .toList();
     }
 
@@ -27,6 +27,7 @@ public class CartCheckout {
         items.deleteAll(items.findByUserIdOrderById(userId));
     }
 
-    public record Line(long productId, int quantity) {
+    /** Exactly one of productId and bouquetCode is set. */
+    public record Line(Long productId, String bouquetCode, int quantity) {
     }
 }

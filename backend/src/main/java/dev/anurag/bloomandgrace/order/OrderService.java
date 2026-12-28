@@ -11,13 +11,17 @@ import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import dev.anurag.bloomandgrace.auth.AccountLock;
+import dev.anurag.bloomandgrace.bouquet.BouquetService;
 import dev.anurag.bloomandgrace.cart.CartCheckout;
 import dev.anurag.bloomandgrace.catalog.CatalogLookup;
 import dev.anurag.bloomandgrace.catalog.StockService;
@@ -37,17 +41,19 @@ public class OrderService {
     private final CatalogLookup catalog;
     private final StockService stock;
     private final AccountLock accountLock;
+    private final BouquetService bouquets;
     private final DeliveryCalendar calendar;
     private final Clock clock;
     private final SecureRandom random = new SecureRandom();
 
     OrderService(OrderRepository orders, CartCheckout cart, CatalogLookup catalog, StockService stock,
-            AccountLock accountLock, DeliveryCalendar calendar, Clock clock) {
+            AccountLock accountLock, DeliveryCalendar calendar, Clock clock, BouquetService bouquets) {
         this.orders = orders;
         this.cart = cart;
         this.catalog = catalog;
         this.stock = stock;
         this.accountLock = accountLock;
+        this.bouquets = bouquets;
         this.calendar = calendar;
         this.clock = clock;
     }
@@ -78,22 +84,31 @@ public class OrderService {
         }
 
         List<CartCheckout.Line> cartLines = cart.lines(userId);
-        Set<Long> onSale = stock.onSale(cartLines.stream().map(CartCheckout.Line::productId).toList());
+        // Products first, in id order, then bouquet stems in name order. Every order locks
+        // rows in this same sequence, so two can never wait on each other.
+        Set<Long> onSale = stock.onSale(
+                cartLines.stream().map(CartCheckout.Line::productId).filter(Objects::nonNull).toList());
         List<CartCheckout.Line> lines = cartLines.stream()
-                .filter(line -> onSale.contains(line.productId()))
+                .filter(line -> line.productId() != null && onSale.contains(line.productId()))
                 .sorted(Comparator.comparingLong(CartCheckout.Line::productId))
                 .toList();
-        if (lines.isEmpty()) {
+        List<CartCheckout.Line> custom = cartLines.stream().filter(line -> line.bouquetCode() != null).toList();
+        if (lines.isEmpty() && custom.isEmpty()) {
             throw new ApiException(HttpStatus.CONFLICT, "Your cart is empty.");
         }
         for (CartCheckout.Line line : lines) {
             if (!stock.reserve(line.productId(), line.quantity())) {
                 var product = catalog.byIds(List.of(line.productId())).get(line.productId());
-                String name = product == null ? "One of the flowers" : product.product().name();
-                throw new ApiException(HttpStatus.CONFLICT,
-                        name + " is no longer available in that quantity. Please check your cart.");
+                throw soldOut(product == null ? "One of the flowers" : product.product().name());
             }
         }
+        SortedMap<String, Integer> stems = new TreeMap<>();
+        custom.forEach(line -> addStems(stems, line.bouquetCode(), line.quantity()));
+        stems.forEach((stem, quantity) -> {
+            if (!bouquets.reserve(stem, quantity)) {
+                throw soldOut("A flower in your bouquet");
+            }
+        });
 
         Map<Long, CatalogLookup.Item> products = catalog.byIds(lines.stream().map(CartCheckout.Line::productId).toList());
         CustomerOrder order = new CustomerOrder();
@@ -102,6 +117,12 @@ public class OrderService {
             order.items.add(new OrderItem(line.productId(), product.slug(), product.name(), product.image(),
                     product.pricePaise(), line.quantity()));
             order.totalPaise += product.pricePaise() * line.quantity();
+        }
+        for (CartCheckout.Line line : custom) {
+            var bouquet = bouquets.describe(line.bouquetCode()).orElseThrow().product();
+            order.items.add(new OrderItem(null, bouquet.slug(), bouquet.name() + ": " + bouquet.summary(), null,
+                    bouquet.pricePaise(), line.quantity()));
+            order.totalPaise += bouquet.pricePaise() * line.quantity();
         }
         if (order.totalPaise != request.expectedTotalPaise()) {
             throw new ApiException(HttpStatus.CONFLICT, "Prices have changed. Please check your cart.");
@@ -183,11 +204,26 @@ public class OrderService {
         }
     }
 
-    /** Items are held in product id order, the same order in which stock was taken. */
+    /** Returns stock in the same sequence in which it was taken. */
     private void returnStock(CustomerOrder order) {
         order.items.stream()
+                .filter(item -> item.productId() != null)
                 .sorted(Comparator.comparingLong(OrderItem::productId))
                 .forEach(item -> stock.release(item.productId(), item.quantity()));
+        SortedMap<String, Integer> stems = new TreeMap<>();
+        order.items.stream()
+                .filter(item -> item.productId() == null)
+                .forEach(item -> addStems(stems, item.slug(), item.quantity()));
+        stems.forEach(bouquets::release);
+    }
+
+    private void addStems(SortedMap<String, Integer> total, String code, int bouquetCount) {
+        bouquets.stemsIn(code).forEach((stem, count) -> total.merge(stem, count * bouquetCount, Integer::sum));
+    }
+
+    private static ApiException soldOut(String name) {
+        return new ApiException(HttpStatus.CONFLICT,
+                name + " is no longer available in that quantity. Please check your cart.");
     }
 
     private OrderView record(long userId, String number, OrderStatus status) {

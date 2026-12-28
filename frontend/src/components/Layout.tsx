@@ -31,9 +31,12 @@ export function Layout() {
           <Link to="/" className="font-display py-2 text-2xl">
             Bloom <span className="text-berry italic">&amp;</span> Grace
           </Link>
-          <nav aria-label="Main" className="flex min-h-11 items-center gap-6 text-sm font-semibold">
+          <nav aria-label="Main" className="flex min-h-11 flex-wrap items-center gap-x-4 text-sm font-semibold sm:gap-x-6">
             <Link to="/shop" className="hover:text-berry py-3">
               Shop
+            </Link>
+            <Link to="/studio" className="hover:text-berry py-3">
+              Studio
             </Link>
             <Link to="/cart" className="hover:text-berry py-3">
               Cart{count > 0 && <span className="bg-forest text-ivory ml-1.5 rounded-full px-2 py-0.5 text-xs">{count}<span className="sr-only"> items</span></span>}

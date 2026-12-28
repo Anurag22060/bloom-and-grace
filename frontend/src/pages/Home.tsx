@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { HeroBouquet } from '../bouquet/HeroBouquet'
 import type { ProductPage } from '../catalog/types'
 import { readFilters, searchSaved } from '../catalog/query'
 import { useCatalog } from '../catalog/useCatalog'
@@ -22,22 +23,16 @@ export function Home() {
           <p className="mt-7 max-w-md text-lg leading-relaxed">
             Browse roses, tulips, peonies and more. This is a demo shop: orders are simulated.
           </p>
-          <div className="mt-9">
-            <Link to="/shop" className="button-primary">
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/studio" className="button-primary">
+              Build a bouquet
+            </Link>
+            <Link to="/shop" className="text-link py-3">
               Shop flowers
             </Link>
           </div>
         </div>
-        <img
-          src="/photos/hero-tulips-960.webp"
-          srcSet="/photos/hero-tulips-480.webp 480w, /photos/hero-tulips-960.webp 960w"
-          sizes="(min-width: 768px) 42vw, 100vw"
-          width={960}
-          height={1200}
-          alt="Pink tulips in bloom"
-          fetchPriority="high"
-          className="bg-rose/30 aspect-4/5 h-auto w-full object-cover md:col-span-5"
-        />
+        <HeroBouquet />
       </section>
 
       <section aria-labelledby="featured" className="border-forest/20 border-t py-12">

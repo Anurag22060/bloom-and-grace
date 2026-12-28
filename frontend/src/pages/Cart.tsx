@@ -2,16 +2,19 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
+import { itemPath } from '../bouquet/code'
 import { useCart } from '../cart/CartContext'
 import type { CartLine } from '../cart/types'
-import { formatPrice } from '../catalog/format'
+import { capitalise, formatPrice } from '../catalog/format'
 import { ProductImage } from '../components/ProductImage'
 
 export function CartPage() {
   const { user } = useAuth()
-  const { cart, estimated, error, busy, setQuantity, remove, reload } = useCart()
+  const { cart, count, estimated, error, busy, setQuantity, remove, reload } = useCart()
   const [failure, setFailure] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
+  // An estimate cannot price a custom bouquet, so some entries may not be listed.
+  const missing = count - (cart?.itemCount ?? 0)
 
   async function run(action: () => Promise<void>) {
     setFailure('')
@@ -37,6 +40,9 @@ export function CartPage() {
           wakes up.
         </p>
       )}
+      {estimated && missing > 0 && (
+        <p className="mt-3 text-sm font-semibold">Custom bouquets in your cart will show when the shop wakes up.</p>
+      )}
       {(error || failure) && (
         <p role="alert" className="text-berry mt-6 font-semibold">
           {error ?? failure}{' '}
@@ -54,7 +60,7 @@ export function CartPage() {
             Loading your cart…
           </p>
         )
-      ) : cart.lines.length === 0 ? (
+      ) : cart.lines.length === 0 && !(estimated && missing > 0) ? (
         <p className="mt-8">
           Your cart is empty.{' '}
           <Link to="/shop" className="text-link">
@@ -120,10 +126,11 @@ function Line({ line, busy, onQuantity, onRemove }: LineProps) {
       </div>
       <div className="min-w-0 flex-1">
         <h2 className="text-xl">
-          <Link to={`/shop/${product.slug}`} className="hover:text-berry">
+          <Link to={itemPath(product.slug)} className="hover:text-berry">
             {product.name}
           </Link>
         </h2>
+        {product.category === 'bouquet-studio' && <p className="mt-1 text-sm">{capitalise(product.summary)}</p>}
         <p className="mt-1 text-sm">{formatPrice(product.pricePaise)} each</p>
         {quantity > maxQuantity && (
           <p className="text-berry mt-1 text-sm font-semibold">

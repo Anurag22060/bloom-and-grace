@@ -15,6 +15,7 @@ import { OrderDetail } from './pages/OrderDetail'
 import { Orders } from './pages/Orders'
 import { ProductDetail } from './pages/ProductDetail'
 import { Shop } from './pages/Shop'
+import { Studio } from './pages/Studio'
 import { WishlistPage } from './pages/Wishlist'
 import { WishlistProvider } from './wishlist/WishlistContext'
 
@@ -29,6 +30,7 @@ export function App() {
                 <Route index element={<><title>Bloom &amp; Grace</title><Home /></>} />
                 <Route path="shop" element={<><title>Shop · Bloom &amp; Grace</title><Shop /></>} />
                 <Route path="shop/:slug" element={<ProductDetail />} />
+                <Route path="studio" element={<><title>Bouquet Studio · Bloom &amp; Grace</title><Studio /></>} />
                 <Route path="cart" element={<><title>Cart · Bloom &amp; Grace</title><CartPage /></>} />
                 <Route path="checkout" element={<><title>Checkout · Bloom &amp; Grace</title><RequireSignIn><Checkout /></RequireSignIn></>} />
                 <Route path="orders" element={<><title>My orders · Bloom &amp; Grace</title><RequireSignIn><Orders /></RequireSignIn></>} />

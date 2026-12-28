@@ -1,3 +1,5 @@
+import type { BouquetOptions } from '../bouquet/types'
+
 export type Category = { slug: string; name: string; description: string }
 
 export type PhotoCredit = { author: string; licence: string; licenceUrl: string; sourceUrl: string }
@@ -25,4 +27,4 @@ export type ProductPage = {
   totalPages: number
 }
 
-export type Snapshot = { categories: Category[]; products: Product[] }
+export type Snapshot = { categories: Category[]; products: Product[]; bouquet: BouquetOptions }

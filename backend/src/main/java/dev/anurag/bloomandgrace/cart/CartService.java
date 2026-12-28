@@ -4,25 +4,24 @@ import java.time.Clock;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import dev.anurag.bloomandgrace.auth.AccountLock;
-import dev.anurag.bloomandgrace.catalog.CatalogLookup;
 import dev.anurag.bloomandgrace.common.ApiException;
 
 @Service
 class CartService {
 
     private final CartItemRepository items;
-    private final CatalogLookup catalog;
+    private final CartCatalog catalog;
     private final AccountLock accountLock;
     private final Clock clock;
 
-    CartService(CartItemRepository items, CatalogLookup catalog, AccountLock accountLock, Clock clock) {
+    CartService(CartItemRepository items, CartCatalog catalog, AccountLock accountLock, Clock clock) {
         this.items = items;
         this.catalog = catalog;
         this.accountLock = accountLock;
@@ -32,7 +31,7 @@ class CartService {
     /** Prices a cart that lives in the browser, for someone who has not signed in. */
     CartView quote(List<CartController.ItemRequest> requested) {
         Map<String, Integer> wanted = combine(requested);
-        Map<String, CatalogLookup.Item> found = catalog.bySlugs(wanted.keySet());
+        Map<String, CartCatalog.Sellable> found = catalog.bySlugs(wanted.keySet());
         return CartView.of(wanted.entrySet().stream()
                 .filter(entry -> found.containsKey(entry.getKey()))
                 .map(entry -> CartView.Line.of(found.get(entry.getKey()), entry.getValue()))
@@ -41,21 +40,13 @@ class CartService {
 
     @Transactional(readOnly = true)
     CartView view(long userId) {
-        List<CartItem> saved = items.findByUserIdOrderById(userId);
-        Map<Long, CatalogLookup.Item> found = catalog.byIds(saved.stream().map(CartItem::getProductId).toList());
-        return CartView.of(saved.stream()
-                .map(item -> {
-                    CatalogLookup.Item product = found.get(item.getProductId());
-                    return product == null ? null : CartView.Line.of(product, item.getQuantity());
-                })
-                .filter(Objects::nonNull)
-                .toList());
+        return CartView.of(catalog.lines(items.findByUserIdOrderById(userId)));
     }
 
     @Transactional
     CartView set(long userId, String slug, int quantity) {
         accountLock.acquire(userId);
-        CatalogLookup.Item product = catalog.bySlugs(List.of(slug)).get(slug);
+        CartCatalog.Sellable product = catalog.bySlugs(List.of(slug)).get(slug);
         if (product == null) {
             throw new ApiException(HttpStatus.NOT_FOUND, "We could not find that flower.");
         }
@@ -66,13 +57,13 @@ class CartService {
         if (quantity > max) {
             throw new ApiException(HttpStatus.CONFLICT, "You can order up to " + max + " of these.");
         }
-        items.findByUserIdAndProductId(userId, product.id()).ifPresentOrElse(
+        find(userId, product).ifPresentOrElse(
                 item -> item.setQuantity(quantity),
                 () -> {
                     if (items.countByUserId(userId) >= CartView.MAX_LINES) {
                         throw new ApiException(HttpStatus.CONFLICT, "Your cart is full.");
                     }
-                    items.save(new CartItem(userId, product.id(), quantity, clock.instant()));
+                    items.save(new CartItem(userId, product.productId(), product.bouquetCode(), quantity, clock.instant()));
                 });
         return view(userId);
     }
@@ -80,9 +71,9 @@ class CartService {
     @Transactional
     CartView remove(long userId, String slug) {
         accountLock.acquire(userId);
-        CatalogLookup.Item product = catalog.bySlugs(List.of(slug)).get(slug);
+        CartCatalog.Sellable product = catalog.bySlugs(List.of(slug)).get(slug);
         if (product != null) {
-            items.findByUserIdAndProductId(userId, product.id()).ifPresent(items::delete);
+            find(userId, product).ifPresent(items::delete);
         }
         return view(userId);
     }
@@ -95,23 +86,30 @@ class CartService {
     CartView merge(long userId, List<CartController.ItemRequest> requested) {
         accountLock.acquire(userId);
         Map<String, Integer> wanted = combine(requested);
-        Map<String, CatalogLookup.Item> found = catalog.bySlugs(wanted.keySet());
+        Map<String, CartCatalog.Sellable> found = catalog.bySlugs(wanted.keySet());
         long lines = items.countByUserId(userId);
         for (var entry : wanted.entrySet()) {
-            CatalogLookup.Item product = found.get(entry.getKey());
+            CartCatalog.Sellable product = found.get(entry.getKey());
             if (product == null) {
                 continue;
             }
-            var existing = items.findByUserIdAndProductId(userId, product.id());
+            var existing = find(userId, product);
             if (existing.isPresent()) {
                 existing.get().setQuantity(Math.max(existing.get().getQuantity(), entry.getValue()));
             }
             else if (lines < CartView.MAX_LINES) {
-                items.save(new CartItem(userId, product.id(), entry.getValue(), clock.instant()));
+                items.save(new CartItem(userId, product.productId(), product.bouquetCode(), entry.getValue(),
+                        clock.instant()));
                 lines++;
             }
         }
         return view(userId);
+    }
+
+    private Optional<CartItem> find(long userId, CartCatalog.Sellable sellable) {
+        return sellable.productId() != null
+                ? items.findByUserIdAndProductId(userId, sellable.productId())
+                : items.findByUserIdAndBouquetCode(userId, sellable.bouquetCode());
     }
 
     private static Map<String, Integer> combine(List<CartController.ItemRequest> requested) {

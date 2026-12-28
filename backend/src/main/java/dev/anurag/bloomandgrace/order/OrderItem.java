@@ -8,7 +8,8 @@ import jakarta.persistence.Embeddable;
 class OrderItem {
 
     @Column(name = "product_id")
-    private long productId;
+    /* Null for a custom bouquet, whose slug is its code. */
+    private Long productId;
 
     private String slug;
     private String name;
@@ -24,7 +25,7 @@ class OrderItem {
     protected OrderItem() {
     }
 
-    OrderItem(long productId, String slug, String name, String imagePath, long unitPricePaise, int quantity) {
+    OrderItem(Long productId, String slug, String name, String imagePath, long unitPricePaise, int quantity) {
         this.productId = productId;
         this.slug = slug;
         this.name = name;
@@ -33,7 +34,7 @@ class OrderItem {
         this.quantity = quantity;
     }
 
-    long productId() {
+    Long productId() {
         return productId;
     }
 

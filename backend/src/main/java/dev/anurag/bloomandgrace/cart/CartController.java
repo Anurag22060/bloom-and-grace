@@ -64,7 +64,7 @@ class CartController {
     record QuantityRequest(@Min(1) @Max(CartView.MAX_QUANTITY) int quantity) {
     }
 
-    record ItemRequest(@NotBlank @Size(max = 80) String slug, @Min(1) @Max(CartView.MAX_QUANTITY) int quantity) {
+    record ItemRequest(@NotBlank @Size(max = 160) String slug, @Min(1) @Max(CartView.MAX_QUANTITY) int quantity) {
     }
 
     record ItemsRequest(@NotNull @Size(max = CartView.MAX_LINES) List<@NotNull @Valid ItemRequest> items) {

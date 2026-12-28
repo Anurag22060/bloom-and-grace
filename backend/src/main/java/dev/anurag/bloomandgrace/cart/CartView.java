@@ -2,7 +2,6 @@ package dev.anurag.bloomandgrace.cart;
 
 import java.util.List;
 
-import dev.anurag.bloomandgrace.catalog.CatalogLookup;
 import dev.anurag.bloomandgrace.catalog.ProductView;
 
 /** A priced cart. Every figure is worked out here from current catalog data. */
@@ -17,7 +16,7 @@ record CartView(List<Line> lines, int itemCount, long subtotalPaise) {
                 lines.stream().mapToLong(Line::lineTotalPaise).sum());
     }
 
-    static int maxQuantity(CatalogLookup.Item item) {
+    static int maxQuantity(CartCatalog.Sellable item) {
         return Math.min(MAX_QUANTITY, item.stock());
     }
 
@@ -27,7 +26,7 @@ record CartView(List<Line> lines, int itemCount, long subtotalPaise) {
      */
     record Line(ProductView product, int quantity, int maxQuantity, long lineTotalPaise) {
 
-        static Line of(CatalogLookup.Item item, int quantity) {
+        static Line of(CartCatalog.Sellable item, int quantity) {
             int max = CartView.maxQuantity(item);
             return new Line(item.product(), quantity, max, item.product().pricePaise() * Math.min(quantity, max));
         }

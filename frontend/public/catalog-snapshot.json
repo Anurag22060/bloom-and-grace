@@ -344,5 +344,117 @@
       "licenceUrl" : "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl" : "https://commons.wikimedia.org/wiki/File:Phalaenopsis_July_2020-2.jpg"
     }
-  } ]
+  } ],
+  "bouquet" : {
+    "stems" : [ {
+      "kind" : "rose",
+      "colour" : "red",
+      "name" : "Red rose",
+      "pricePaise" : 8000,
+      "inStock" : true
+    }, {
+      "kind" : "rose",
+      "colour" : "pink",
+      "name" : "Pink rose",
+      "pricePaise" : 8000,
+      "inStock" : true
+    }, {
+      "kind" : "rose",
+      "colour" : "white",
+      "name" : "White rose",
+      "pricePaise" : 8000,
+      "inStock" : true
+    }, {
+      "kind" : "rose",
+      "colour" : "yellow",
+      "name" : "Yellow rose",
+      "pricePaise" : 8000,
+      "inStock" : true
+    }, {
+      "kind" : "tulip",
+      "colour" : "pink",
+      "name" : "Pink tulip",
+      "pricePaise" : 9000,
+      "inStock" : true
+    }, {
+      "kind" : "tulip",
+      "colour" : "red",
+      "name" : "Red tulip",
+      "pricePaise" : 9000,
+      "inStock" : true
+    }, {
+      "kind" : "tulip",
+      "colour" : "yellow",
+      "name" : "Yellow tulip",
+      "pricePaise" : 9000,
+      "inStock" : true
+    }, {
+      "kind" : "tulip",
+      "colour" : "purple",
+      "name" : "Purple tulip",
+      "pricePaise" : 9000,
+      "inStock" : true
+    }, {
+      "kind" : "gerbera",
+      "colour" : "orange",
+      "name" : "Orange gerbera",
+      "pricePaise" : 6000,
+      "inStock" : true
+    }, {
+      "kind" : "gerbera",
+      "colour" : "pink",
+      "name" : "Pink gerbera",
+      "pricePaise" : 6000,
+      "inStock" : true
+    }, {
+      "kind" : "gerbera",
+      "colour" : "yellow",
+      "name" : "Yellow gerbera",
+      "pricePaise" : 6000,
+      "inStock" : true
+    }, {
+      "kind" : "lily",
+      "colour" : "white",
+      "name" : "White lily",
+      "pricePaise" : 12000,
+      "inStock" : true
+    }, {
+      "kind" : "lily",
+      "colour" : "pink",
+      "name" : "Pink lily",
+      "pricePaise" : 12000,
+      "inStock" : true
+    }, {
+      "kind" : "lily",
+      "colour" : "orange",
+      "name" : "Orange lily",
+      "pricePaise" : 12000,
+      "inStock" : true
+    } ],
+    "wrappings" : [ {
+      "code" : "kraft",
+      "name" : "Kraft paper",
+      "hex" : "#B89368",
+      "pricePaise" : 5000
+    }, {
+      "code" : "ivory",
+      "name" : "Ivory paper",
+      "hex" : "#EFE6D2",
+      "pricePaise" : 8000
+    }, {
+      "code" : "blush",
+      "name" : "Blush paper",
+      "hex" : "#E3B7B5",
+      "pricePaise" : 8000
+    }, {
+      "code" : "forest",
+      "name" : "Forest paper",
+      "hex" : "#2F5240",
+      "pricePaise" : 10000
+    } ],
+    "minStems" : 3,
+    "maxStems" : 24,
+    "maxPerStem" : 12,
+    "maxKinds" : 6
+  }
 }

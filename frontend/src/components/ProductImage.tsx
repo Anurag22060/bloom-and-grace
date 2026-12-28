@@ -3,7 +3,14 @@ import type { Product } from '../catalog/types'
 type Props = { product: Product; sizes: string; eager?: boolean }
 
 export function ProductImage({ product, sizes, eager }: Props) {
-  if (!product.image) return <div className="bg-rose/40 aspect-4/5 w-full" />
+  if (!product.image) {
+    // A custom bouquet has no photograph.
+    return (
+      <div className="bg-rose/40 flex aspect-4/5 w-full items-center justify-center">
+        <img src="/favicon.svg" alt="" className="w-1/2" />
+      </div>
+    )
+  }
   return (
     <img
       src={`${product.image}-400.webp`}
