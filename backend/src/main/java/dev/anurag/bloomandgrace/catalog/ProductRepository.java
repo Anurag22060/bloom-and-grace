@@ -3,6 +3,7 @@ package dev.anurag.bloomandgrace.catalog;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -10,6 +11,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 
 interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
 
@@ -25,4 +28,15 @@ interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificati
 
     @EntityGraph(attributePaths = "category")
     List<Product> findByIdInAndActiveTrue(Collection<Long> ids);
+
+    @Query("select p.id from Product p where p.id in :ids and p.active = true")
+    Set<Long> activeIds(Collection<Long> ids);
+
+    @Modifying(flushAutomatically = true)
+    @Query("update Product p set p.stock = p.stock - :quantity where p.id = :id and p.active = true and p.stock >= :quantity")
+    int takeStock(long id, int quantity);
+
+    @Modifying(flushAutomatically = true)
+    @Query("update Product p set p.stock = p.stock + :quantity where p.id = :id")
+    void returnStock(long id, int quantity);
 }

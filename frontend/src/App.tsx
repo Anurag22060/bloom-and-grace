@@ -1,14 +1,18 @@
 import { MotionConfig } from 'framer-motion'
 import { Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
+import { RequireSignIn } from './auth/RequireSignIn'
 import { CartProvider } from './cart/CartContext'
 import { Layout } from './components/Layout'
 import { Account } from './pages/Account'
 import { CartPage } from './pages/Cart'
+import { Checkout } from './pages/Checkout'
 import { AuthPage } from './pages/AuthPage'
 import { Credits } from './pages/Credits'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
+import { OrderDetail } from './pages/OrderDetail'
+import { Orders } from './pages/Orders'
 import { ProductDetail } from './pages/ProductDetail'
 import { Shop } from './pages/Shop'
 import { WishlistPage } from './pages/Wishlist'
@@ -26,6 +30,9 @@ export function App() {
                 <Route path="shop" element={<><title>Shop · Bloom &amp; Grace</title><Shop /></>} />
                 <Route path="shop/:slug" element={<ProductDetail />} />
                 <Route path="cart" element={<><title>Cart · Bloom &amp; Grace</title><CartPage /></>} />
+                <Route path="checkout" element={<><title>Checkout · Bloom &amp; Grace</title><RequireSignIn><Checkout /></RequireSignIn></>} />
+                <Route path="orders" element={<><title>My orders · Bloom &amp; Grace</title><RequireSignIn><Orders /></RequireSignIn></>} />
+                <Route path="orders/:number" element={<><title>Order · Bloom &amp; Grace</title><RequireSignIn><OrderDetail /></RequireSignIn></>} />
                 <Route path="wishlist" element={<><title>Wishlist · Bloom &amp; Grace</title><WishlistPage /></>} />
                 <Route path="credits" element={<><title>Credits · Bloom &amp; Grace</title><Credits /></>} />
                 <Route path="sign-in" element={<><title>Sign in · Bloom &amp; Grace</title><AuthPage key="sign-in" mode="sign-in" /></>} />

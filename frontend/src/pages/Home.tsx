@@ -20,7 +20,7 @@ export function Home() {
             Build a bouquet that feels like <em className="text-berry">you.</em>
           </h1>
           <p className="mt-7 max-w-md text-lg leading-relaxed">
-            Browse roses, tulips, peonies and more. Ordering is not open yet.
+            Browse roses, tulips, peonies and more. This is a demo shop: orders are simulated.
           </p>
           <div className="mt-9">
             <Link to="/shop" className="button-primary">

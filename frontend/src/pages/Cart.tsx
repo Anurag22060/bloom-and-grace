@@ -82,13 +82,16 @@ export function CartPage() {
               <dt>{estimated ? 'Estimated subtotal' : 'Subtotal'}</dt>
               <dd className="font-semibold">{formatPrice(cart.subtotalPaise)}</dd>
             </dl>
-            <p className="mt-3 text-sm">Checkout is not open yet.</p>
+            {cart.lines.some((line) => line.quantity > line.maxQuantity) ? (
+              <p className="mt-6 text-sm font-semibold">Adjust the flagged flowers to check out.</p>
+            ) : (
+              <Link to="/checkout" className="button-primary mt-6 w-full">
+                Check out
+              </Link>
+            )}
             {!user && (
               <p className="mt-6 text-sm">
-                <Link to="/sign-in" state={{ from: '/cart' }} className="text-link">
-                  Sign in
-                </Link>{' '}
-                to keep your cart on your account.
+                You will be asked to sign in first. Your cart comes with you.
               </p>
             )}
           </aside>

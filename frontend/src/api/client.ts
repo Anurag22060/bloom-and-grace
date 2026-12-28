@@ -40,8 +40,8 @@ function track(delta: number) {
   listeners.forEach((listener) => listener())
 }
 
-async function send<T>(path: string, method: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = {}
+async function send<T>(path: string, method: string, body?: unknown, extra?: Record<string, string>): Promise<T> {
+  const headers: Record<string, string> = { ...extra }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   // Auth endpoints work from the cookie and the catalog is public. Both reject an expired token.
   if (accessToken && !/^\/(auth|products|categories|cart\/quote)/.test(path)) headers.Authorization = `Bearer ${accessToken}`
@@ -92,13 +92,18 @@ function withSessionLock<T>(task: () => Promise<T>): Promise<T> {
   return navigator.locks ? (navigator.locks.request('bloom-session', task) as Promise<T>) : task()
 }
 
-export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+export async function api<T>(
+  path: string,
+  method = 'GET',
+  body?: unknown,
+  headers?: Record<string, string>,
+): Promise<T> {
   try {
-    return await send<T>(path, method, body)
+    return await send<T>(path, method, body, headers)
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 401 || path.startsWith('/auth/')) throw error
     await refreshSession()
-    return send<T>(path, method, body)
+    return send<T>(path, method, body, headers)
   }
 }
 

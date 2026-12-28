@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 
 export function Account() {
@@ -38,6 +38,11 @@ export function Account() {
           We could not sign you out. Please try again.
         </p>
       )}
+      <p className="mt-8">
+        <Link to="/orders" className="text-link py-2">
+          My orders
+        </Link>
+      </p>
       <button type="button" onClick={leave} disabled={leaving} className="button-primary mt-8">
         Sign out
       </button>

@@ -60,7 +60,7 @@ export function ProductDetail() {
               </div>
             </dl>
             <BuyActions key={product.slug} product={product} />
-            <p className="mt-4 text-sm">Checkout is not open yet.</p>
+            <p className="mt-4 text-sm">Orders are simulated. Nothing is charged or delivered.</p>
           </div>
         </article>
       )}
