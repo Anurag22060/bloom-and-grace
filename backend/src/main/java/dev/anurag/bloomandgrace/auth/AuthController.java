@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,15 +33,17 @@ class AuthController {
     private final ClientIpResolver clientIp;
     private final RateLimitProperties limits;
     private final AuthProperties properties;
+    private final GoogleTokenVerifier google;
 
     AuthController(AccountService accounts, TokenService tokens, RateLimiter limiter, ClientIpResolver clientIp,
-            RateLimitProperties limits, AuthProperties properties) {
+            RateLimitProperties limits, AuthProperties properties, GoogleTokenVerifier google) {
         this.accounts = accounts;
         this.tokens = tokens;
         this.limiter = limiter;
         this.clientIp = clientIp;
         this.limits = limits;
         this.properties = properties;
+        this.google = google;
     }
 
     @PostMapping("/register")
@@ -57,6 +60,19 @@ class AuthController {
         limiter.acquire(accountKey, limits.loginPerAccount());
         User user = accounts.authenticate(body.email(), body.password());
         limiter.reset(accountKey);
+        return respond(HttpStatus.OK, tokens.open(user));
+    }
+
+    /** The client ID is public: the browser needs it to show Google's button. */
+    @GetMapping("/google")
+    GoogleConfig googleConfig() {
+        return new GoogleConfig(google.clientId());
+    }
+
+    @PostMapping("/google")
+    ResponseEntity<AuthResponse> google(@Valid @RequestBody GoogleRequest body, HttpServletRequest request) {
+        limiter.acquire("login-ip:" + clientIp.resolve(request), limits.loginPerIp());
+        User user = accounts.signInWithGoogle(google.verify(body.credential()));
         return respond(HttpStatus.OK, tokens.open(user));
     }
 
@@ -114,6 +130,12 @@ class AuthController {
         LoginRequest {
             email = email == null ? null : email.strip();
         }
+    }
+
+    record GoogleRequest(@NotBlank @Size(max = 4096) String credential) {
+    }
+
+    record GoogleConfig(String clientId) {
     }
 
     record AuthResponse(String accessToken, long expiresIn, UserView user) {

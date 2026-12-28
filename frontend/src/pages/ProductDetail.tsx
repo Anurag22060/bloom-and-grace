@@ -5,6 +5,7 @@ import { useCatalog } from '../catalog/useCatalog'
 import { BuyActions } from '../components/BuyActions'
 import { ProductImage } from '../components/ProductImage'
 import { SavedNotice } from '../components/SavedNotice'
+import { Tilt } from '../components/Tilt'
 import { NotFound } from './NotFound'
 
 export function ProductDetail() {
@@ -29,7 +30,9 @@ export function ProductDetail() {
         <article className="grid gap-8 md:grid-cols-12 md:gap-12">
           <title>{`${product.name} · Bloom & Grace`}</title>
           <figure className="md:col-span-6">
-            <ProductImage product={product} sizes="(min-width: 768px) 50vw, 100vw" eager />
+            <Tilt max={8}>
+              <ProductImage product={product} sizes="(min-width: 768px) 50vw, 100vw" eager />
+            </Tilt>
             {product.photo && (
               <figcaption className="mt-2 text-xs">
                 Photo by {product.photo.author},{' '}

@@ -110,17 +110,34 @@ Bouquet Studio stems.
 - The saved copy of the catalog shown while the server wakes up does not include
   changes made in admin.
 
+## Google sign-in (optional)
+
+The button appears on the sign-in pages only when a client ID is set.
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create a project
+   and set up the OAuth consent screen.
+2. Create an **OAuth client ID** of type **Web application**.
+3. Under **Authorised JavaScript origins**, add your site's address, such as your
+   Vercel URL. For local runs, add `http://localhost` and `http://localhost:5173`.
+4. Set `GOOGLE_CLIENT_ID` to the client ID before starting the API. No client secret
+   is needed.
+
+The server checks Google's signature, the issuer, the client ID and that the email is
+verified. If a password account already uses that email, Google sign-in is refused:
+sign-up does not verify addresses, so the two are not joined.
+
 ## Accessibility and performance
 
 Measured on a local production build, not on the deployed hosts, so live numbers will
-differ.
+differ. The test machine was short of memory and had no graphics acceleration for the
+test browser, and the pages with 3D varied a lot between runs.
 
 | Lighthouse, performance | Desktop | Mobile |
 | --- | --- | --- |
-| Home | 100 | 98 |
+| Home | 74 to 100 | 81 |
 | Shop | 100 | 97 |
-| Product | 100 | 98 |
-| Bouquet Studio | 100 | 82 |
+| Product | 100 | 97 |
+| Bouquet Studio | 92 | 71 to 74 |
 
 Lighthouse accessibility was 100 on those pages, and an automated axe scan of the shop,
 account, checkout and admin pages at desktop and phone widths reported no violations.
@@ -162,6 +179,7 @@ The free tiers of Neon, Render and Vercel are enough.
 - If `TRUSTED_PROXY_COUNT` is above 1, a caller who goes straight to the server's own
   address can forge the address used for per-address limits. The per-account sign-in
   limit still applies.
+- Someone who registered with a password cannot also use Google with that email.
 - Products have no image upload; a new one reuses an existing photograph.
 - Admin changes do not appear in the saved catalog.
 - The 3D Bouquet Studio is the heaviest page, especially on phones.

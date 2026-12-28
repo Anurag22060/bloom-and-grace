@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
 import { Field } from '../components/Field'
+import { GoogleButton } from '../components/GoogleButton'
 
 export function AuthPage({ mode }: { mode: 'sign-in' | 'register' }) {
   const { user, signIn, register } = useAuth()
@@ -59,6 +60,8 @@ export function AuthPage({ mode }: { mode: 'sign-in' | 'register' }) {
           {submitting ? 'One moment…' : registering ? 'Create account' : 'Sign in'}
         </button>
       </form>
+
+      <GoogleButton onError={setError} />
 
       <p className="mt-8">
         {registering ? 'Already have an account?' : 'New to Bloom & Grace?'}{' '}

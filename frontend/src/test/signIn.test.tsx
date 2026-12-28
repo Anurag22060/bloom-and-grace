@@ -14,6 +14,7 @@ test('a failed sign-in is announced, then a good one opens the account', async (
   vi.stubGlobal('scrollTo', () => {})
   vi.stubGlobal('fetch', async (url: string) => {
     if (url.endsWith('/auth/refresh')) return json({ detail: 'You are not signed in.' }, 401)
+    if (url.endsWith('/auth/google')) return json({ clientId: null })
     if (++attempts === 1) return json({ detail: 'Email or password is incorrect.' }, 401)
     return json({ accessToken: 't', expiresIn: 900, user: { id: 1, email: 'a@example.test', fullName: 'Asha', role: 'CUSTOMER' } })
   })

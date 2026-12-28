@@ -30,6 +30,9 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    @Column(name = "google_subject")
+    private String googleSubject;
+
     @Column(name = "created_at")
     private Instant createdAt;
 
@@ -42,6 +45,10 @@ public class User {
         this.fullName = fullName;
         this.role = role;
         this.createdAt = createdAt;
+    }
+
+    void useGoogle(String subject) {
+        this.googleSubject = subject;
     }
 
     public Long getId() {

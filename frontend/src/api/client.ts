@@ -118,6 +118,8 @@ async function startSession(path: string, body: unknown): Promise<User> {
 export const signIn = (email: string, password: string) =>
   startSession('/auth/login', { email, password })
 
+export const signInWithGoogle = (credential: string) => startSession('/auth/google', { credential })
+
 export const register = (fullName: string, email: string, password: string) =>
   startSession('/auth/register', { fullName, email, password })
 

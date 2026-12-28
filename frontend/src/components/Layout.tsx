@@ -76,13 +76,11 @@ export function Layout() {
         </motion.div>
       </main>
 
-      <footer className="border-forest/20 border-t">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-5 py-8 text-sm sm:px-8">
-          <p>Bloom &amp; Grace is a portfolio demonstration. No flowers are sold or delivered.</p>
-          <Link to="/credits" className="underline">
-            Photo credits
-          </Link>
-        </div>
+      <footer className="mx-auto flex w-full max-w-6xl justify-end px-5 py-4 text-xs sm:px-8">
+        {/* The photo licences ask for the photographers to be named, so this link stays. */}
+        <Link to="/credits" className="py-2 underline">
+          Photo credits
+        </Link>
       </footer>
       <WakeNotice />
     </div>

@@ -8,6 +8,7 @@ type Auth = {
   ready: boolean
   signIn: (email: string, password: string) => Promise<void>
   register: (fullName: string, email: string, password: string) => Promise<void>
+  signInWithGoogle: (credential: string) => Promise<void>
   signOut: () => Promise<void>
 }
 
@@ -33,6 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signIn: async (email, password) => setUser(await client.signIn(email, password)),
       register: async (fullName, email, password) =>
         setUser(await client.register(fullName, email, password)),
+      signInWithGoogle: async (credential) => setUser(await client.signInWithGoogle(credential)),
       signOut: async () => {
         await client.signOut()
         setUser(null)
